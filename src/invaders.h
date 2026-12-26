@@ -2,6 +2,10 @@
 #define INC_INVADERS_H
 
 #include <vector>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
 #include <SDL/SDL.h>
 
 #include "gfx.h"

@@ -24,6 +24,10 @@
 #include <vector>
 using namespace std;
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
 #include <SDL/SDL.h>
 #include <SDL_gfxPrimitivesDirty.h>
 
@@ -32,12 +36,11 @@ SDL_Surface* background = NULL;
 void setBackground(SDL_Surface* screen)
 {
     if (background)
-	SDL_FreeSurface(background);
+	SDL_DestroySurface(background);
     if (settings.bgType == BG_NONE)
 	background = NULL;
     else
-	background = SDL_CreateRGBSurface(SDL_SWSURFACE, screen->w, screen->h,
-		screen->format->BitsPerPixel, 0,0,0,0);
+	background = SDL_CreateSurface(screen->w, screen->h, screen->format);
     drawBackground(screen);
 }
 
@@ -48,11 +51,11 @@ void drawBackground(SDL_Surface* screen)
     if (!background)
     {
 	// background==NULL: use black background
-	SDL_FillRect(screen, NULL, 0);
+	SDL_FillSurfaceRect(screen, NULL, 0);
 	return;
     }
 
-    SDL_FillRect(background, NULL, 0);
+    SDL_FillSurfaceRect(background, NULL, 0);
 
     if (settings.bgType == BG_SOLAR)
     {
@@ -77,7 +80,7 @@ void drawBackground(SDL_Surface* screen)
 	// we want gaussian dither, but don't want to calculate a fresh
 	// gaussian for each pixel. So we sample, then use random samples for
 	// the dither.
-	const int bpp = background->format->BitsPerPixel;
+	const int bpp = SDL_BITSPERPIXEL(background->format);
 	static const int gaussianSampleSize = 200;
 	int gaussianSample[gaussianSampleSize];
 	for (int i=0; i < gaussianSampleSize; i++)

@@ -20,6 +20,10 @@
 #include <set>
 #include <algorithm>
 #include <cstdio>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
 #include <SDL/SDL.h>
 #include <SDL_gfxPrimitivesDirty.h>
 

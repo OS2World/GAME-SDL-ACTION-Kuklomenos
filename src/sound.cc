@@ -42,7 +42,17 @@ void SoundEvents::update(RelPolarCoord aimPos)
 {}
 #else
 
-#include <SDL2/SDL_mixer.h>
+#include "sdl3_mixer_compat.h"
+
+/* SDL2_mixer's position effect, approximated with panning (angle in degrees,
+ * 0 = ahead, clockwise; the distance is already part of the volume) */
+static inline void Mix_SetPosition(int channel, Sint16 angle, Uint8 distance)
+{
+    float pan = SDL_sinf(angle * SDL_PI_F / 180.0f);
+    (void)distance;
+    Mix_SetPanning(channel, (Uint8)(255 * (pan > 0 ? 1 - pan : 1)),
+                   (Uint8)(255 * (pan < 0 ? 1 + pan : 1)));
+}
 
 /* Mix_Stretch is a non-standard extension in the bundled SDL_mixer.
  * Stub it out — the pitch-shifting effect is sacrificed for portability. */
@@ -90,9 +100,7 @@ void SoundEvent::update(RelPolarCoord aimPos)
 	    evAngle = 360 - int(float(da)*90);
 	}
 	int evDist = 255*int(pos.dist)/ARENA_RAD;
-	SDL_LockAudio();
 	Mix_SetPosition(channel, evAngle, evDist);
-	SDL_UnlockAudio();
     }
 
     float sightBoundVolMult = 1;

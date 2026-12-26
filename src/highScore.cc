@@ -21,6 +21,10 @@
 #include "conffile.h"
 #include <SDL_gfxPrimitivesDirty.h>
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
 #include <SDL/SDL.h>
 #include <sstream>
 
@@ -43,19 +47,19 @@ bool inputText(SDL_Surface* surface, char* text, int maxlen)
 	while (SDL_PollEvent(&event))
 	    switch (event.type)
 	    {
-		case SDL_QUIT:
+		case SDL_EVENT_QUIT:
 		    return false;
-		case SDL_KEYDOWN:
-		    SDLKey sym = event.key.keysym.sym;
+		case SDL_EVENT_KEY_DOWN:
+		    SDLKey sym = event.key.key;
 		    char c=0;
 		    if (0 <= sym - SDLK_0 && sym - SDLK_0 < 10 &&
-			    !(event.key.keysym.mod & KMOD_SHIFT))
+			    !(event.key.mod & SDL_KMOD_SHIFT))
 			c = (sym - SDLK_0) + '0';
-		    else if (0 <= sym - SDLK_a && sym - SDLK_a < 26)
-			if (!(event.key.keysym.mod & KMOD_SHIFT))
-			    c = (sym - SDLK_a) + 'a';
+		    else if (0 <= sym - SDLK_A && sym - SDLK_A < 26)
+			if (!(event.key.mod & SDL_KMOD_SHIFT))
+			    c = (sym - SDLK_A) + 'a';
 			else
-			    c = (sym - SDLK_a) + 'A';
+			    c = (sym - SDLK_A) + 'A';
 		    if (c)
 		    {
 			if (i < maxlen)
@@ -101,12 +105,12 @@ void waitKey()
 	while (SDL_PollEvent(&event))
 	    switch (event.type)
 	    {
-		case SDL_QUIT:
+		case SDL_EVENT_QUIT:
 		    return;
-		case SDL_KEYDOWN:
+		case SDL_EVENT_KEY_DOWN:
 		    down = true;
 		    break;
-		case SDL_KEYUP:
+		case SDL_EVENT_KEY_UP:
 		    if (down)
 			return;
 		    break;

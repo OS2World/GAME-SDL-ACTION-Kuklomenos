@@ -1,6 +1,10 @@
 #ifndef INC_SHOT_H
 #define INC_SHOT_H
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
 #include <SDL/SDL.h>
 
 class Shot

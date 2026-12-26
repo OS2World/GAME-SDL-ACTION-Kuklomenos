@@ -1,6 +1,10 @@
 #ifndef INC_BACKGROUND_H
 #define INC_BACKGROUND_H
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
 #include <SDL/SDL.h>
 
 extern SDL_Surface* background;

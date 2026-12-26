@@ -124,16 +124,16 @@ bool isMenuCommand(const command& c)
 
 SDLMod Key::simpleMod(const SDLMod& in) const
 {
-    return SDLMod(((in & KMOD_SHIFT) ? KMOD_SHIFT : KMOD_NONE) |
-	    ((in & KMOD_CTRL) ? KMOD_CTRL : KMOD_NONE) |
-	    (((in & KMOD_ALT) | (in & KMOD_META)) ?
-	     KMOD_ALT : KMOD_NONE));
+    return SDLMod(((in & SDL_KMOD_SHIFT) ? SDL_KMOD_SHIFT : SDL_KMOD_NONE) |
+	    ((in & SDL_KMOD_CTRL) ? SDL_KMOD_CTRL : SDL_KMOD_NONE) |
+	    (((in & SDL_KMOD_ALT) | (in & KMOD_META)) ?
+	     SDL_KMOD_ALT : SDL_KMOD_NONE));
 }
 
 Key::Key(SDL_keysym keysym)
 {
     // care only about shift, ctrl, and alt/meta.
-    sym = keysym.sym;
+    sym = keysym.key;
     mod = simpleMod(SDLMod(keysym.mod));
 }
 
@@ -159,11 +159,11 @@ Key::Key(string keyString)
 	keynameMap.insert( pair<string,SDLKey>("escape",SDLK_ESCAPE) );
 	keynameMap.insert( pair<string,SDLKey>("space",SDLK_SPACE) );
 	keynameMap.insert( pair<string,SDLKey>("!",SDLK_EXCLAIM) );
-	keynameMap.insert( pair<string,SDLKey>("\"",SDLK_QUOTEDBL) );
+	keynameMap.insert( pair<string,SDLKey>("\"",SDLK_DBLAPOSTROPHE) );
 	keynameMap.insert( pair<string,SDLKey>("#",SDLK_HASH) );
 	keynameMap.insert( pair<string,SDLKey>("$",SDLK_DOLLAR) );
 	keynameMap.insert( pair<string,SDLKey>("&",SDLK_AMPERSAND) );
-	keynameMap.insert( pair<string,SDLKey>("'",SDLK_QUOTE) );
+	keynameMap.insert( pair<string,SDLKey>("'",SDLK_APOSTROPHE) );
 	keynameMap.insert( pair<string,SDLKey>("(",SDLK_LEFTPAREN) );
 	keynameMap.insert( pair<string,SDLKey>(")",SDLK_RIGHTPAREN) );
 	keynameMap.insert( pair<string,SDLKey>("*",SDLK_ASTERISK) );
@@ -194,33 +194,33 @@ Key::Key(string keyString)
 	keynameMap.insert( pair<string,SDLKey>("]",SDLK_RIGHTBRACKET) );
 	keynameMap.insert( pair<string,SDLKey>("^",SDLK_CARET) );
 	keynameMap.insert( pair<string,SDLKey>("_",SDLK_UNDERSCORE) );
-	keynameMap.insert( pair<string,SDLKey>("`",SDLK_BACKQUOTE) );
-	keynameMap.insert( pair<string,SDLKey>("a",SDLK_a) );
-	keynameMap.insert( pair<string,SDLKey>("b",SDLK_b) );
-	keynameMap.insert( pair<string,SDLKey>("c",SDLK_c) );
-	keynameMap.insert( pair<string,SDLKey>("d",SDLK_d) );
-	keynameMap.insert( pair<string,SDLKey>("e",SDLK_e) );
-	keynameMap.insert( pair<string,SDLKey>("f",SDLK_f) );
-	keynameMap.insert( pair<string,SDLKey>("g",SDLK_g) );
-	keynameMap.insert( pair<string,SDLKey>("h",SDLK_h) );
-	keynameMap.insert( pair<string,SDLKey>("i",SDLK_i) );
-	keynameMap.insert( pair<string,SDLKey>("j",SDLK_j) );
-	keynameMap.insert( pair<string,SDLKey>("k",SDLK_k) );
-	keynameMap.insert( pair<string,SDLKey>("l",SDLK_l) );
-	keynameMap.insert( pair<string,SDLKey>("m",SDLK_m) );
-	keynameMap.insert( pair<string,SDLKey>("n",SDLK_n) );
-	keynameMap.insert( pair<string,SDLKey>("o",SDLK_o) );
-	keynameMap.insert( pair<string,SDLKey>("p",SDLK_p) );
-	keynameMap.insert( pair<string,SDLKey>("q",SDLK_q) );
-	keynameMap.insert( pair<string,SDLKey>("r",SDLK_r) );
-	keynameMap.insert( pair<string,SDLKey>("s",SDLK_s) );
-	keynameMap.insert( pair<string,SDLKey>("t",SDLK_t) );
-	keynameMap.insert( pair<string,SDLKey>("u",SDLK_u) );
-	keynameMap.insert( pair<string,SDLKey>("v",SDLK_v) );
-	keynameMap.insert( pair<string,SDLKey>("w",SDLK_w) );
-	keynameMap.insert( pair<string,SDLKey>("x",SDLK_x) );
-	keynameMap.insert( pair<string,SDLKey>("y",SDLK_y) );
-	keynameMap.insert( pair<string,SDLKey>("z",SDLK_z) );
+	keynameMap.insert( pair<string,SDLKey>("`",SDLK_GRAVE) );
+	keynameMap.insert( pair<string,SDLKey>("a",SDLK_A) );
+	keynameMap.insert( pair<string,SDLKey>("b",SDLK_B) );
+	keynameMap.insert( pair<string,SDLKey>("c",SDLK_C) );
+	keynameMap.insert( pair<string,SDLKey>("d",SDLK_D) );
+	keynameMap.insert( pair<string,SDLKey>("e",SDLK_E) );
+	keynameMap.insert( pair<string,SDLKey>("f",SDLK_F) );
+	keynameMap.insert( pair<string,SDLKey>("g",SDLK_G) );
+	keynameMap.insert( pair<string,SDLKey>("h",SDLK_H) );
+	keynameMap.insert( pair<string,SDLKey>("i",SDLK_I) );
+	keynameMap.insert( pair<string,SDLKey>("j",SDLK_J) );
+	keynameMap.insert( pair<string,SDLKey>("k",SDLK_K) );
+	keynameMap.insert( pair<string,SDLKey>("l",SDLK_L) );
+	keynameMap.insert( pair<string,SDLKey>("m",SDLK_M) );
+	keynameMap.insert( pair<string,SDLKey>("n",SDLK_N) );
+	keynameMap.insert( pair<string,SDLKey>("o",SDLK_O) );
+	keynameMap.insert( pair<string,SDLKey>("p",SDLK_P) );
+	keynameMap.insert( pair<string,SDLKey>("q",SDLK_Q) );
+	keynameMap.insert( pair<string,SDLKey>("r",SDLK_R) );
+	keynameMap.insert( pair<string,SDLKey>("s",SDLK_S) );
+	keynameMap.insert( pair<string,SDLKey>("t",SDLK_T) );
+	keynameMap.insert( pair<string,SDLKey>("u",SDLK_U) );
+	keynameMap.insert( pair<string,SDLKey>("v",SDLK_V) );
+	keynameMap.insert( pair<string,SDLKey>("w",SDLK_W) );
+	keynameMap.insert( pair<string,SDLKey>("x",SDLK_X) );
+	keynameMap.insert( pair<string,SDLKey>("y",SDLK_Y) );
+	keynameMap.insert( pair<string,SDLKey>("z",SDLK_Z) );
 	keynameMap.insert( pair<string,SDLKey>("delete",SDLK_DELETE) );
 
 	keynameMap.insert( pair<string,SDLKey>("world 0",SDLK_WORLD_0) );
@@ -391,16 +391,16 @@ Key::Key(string keyString)
 	keynameMap.insert( pair<string,SDLKey>("undo",SDLK_UNDO) );
     }
 
-    mod = KMOD_NONE;
+    mod = SDL_KMOD_NONE;
     size_t oldlen;
     do {
 	oldlen = keyString.length();
 	if (keyString.compare(0, 6, "shift+") == 0)
-	{ keyString.erase(0, 6); mod = SDLMod(mod | KMOD_SHIFT); }
+	{ keyString.erase(0, 6); mod = SDLMod(mod | SDL_KMOD_SHIFT); }
 	if (keyString.compare(0, 5, "ctrl+") == 0)
-	{ keyString.erase(0, 5); mod = SDLMod(mod | KMOD_CTRL); }
+	{ keyString.erase(0, 5); mod = SDLMod(mod | SDL_KMOD_CTRL); }
 	if (keyString.compare(0, 4, "alt+") == 0)
-	{ keyString.erase(0, 4); mod = SDLMod(mod | KMOD_ALT); }
+	{ keyString.erase(0, 4); mod = SDLMod(mod | SDL_KMOD_ALT); }
     } while (keyString.length() < oldlen);
 
     map<string,SDLKey,strcomp>::iterator it = keynameMap.find(keyString);
@@ -417,11 +417,11 @@ string Key::getString() const
 
     string s("");
 
-    if (mod & KMOD_SHIFT)
+    if (mod & SDL_KMOD_SHIFT)
 	s += string("shift+");
-    if (mod & KMOD_CTRL)
+    if (mod & SDL_KMOD_CTRL)
 	s += string("ctrl+");
-    if (mod & KMOD_ALT)
+    if (mod & SDL_KMOD_ALT)
 	s += string("alt+");
     s += string(SDL_GetKeyName(sym));
 
@@ -439,7 +439,7 @@ bool Key::operator==(Key const& other) const
 
 bool Key::isPressed()
 {
-    return (SDL_GetKeyboardState(NULL)[SDL_GetScancodeFromKey(sym)] &&
+    return (SDL_GetKeyboardState(NULL)[SDL_GetScancodeFromKey(sym, NULL)] &&
             simpleMod(SDL_GetModState()) == mod);
 }
 
@@ -472,8 +472,8 @@ Keybindings& defaultKeybindings()
 	defaultKeybindings[C_SHOOT_RED] = Key(SDLK_3);
 	defaultKeybindings[C_SHOOT_POD] = Key(SDLK_4);
 
-	defaultKeybindings[C_PAUSE] = Key(SDLK_p);
-	defaultKeybindings[C_QUIT] = Key(SDLK_q);
+	defaultKeybindings[C_PAUSE] = Key(SDLK_P);
+	defaultKeybindings[C_QUIT] = Key(SDLK_Q);
 
 	defaultKeybindings[C_MENU] = Key(SDLK_ESCAPE);
 	defaultKeybindings[C_M_LEFT] = Key(SDLK_LEFT);
@@ -484,20 +484,20 @@ Keybindings& defaultKeybindings()
 	defaultKeybindings[C_STARTGAME] = Key(SDLK_SPACE);
 
 #ifdef SOUND
-	defaultKeybindings[C_SOUND] = Key(SDLK_s);
+	defaultKeybindings[C_SOUND] = Key(SDLK_S);
 #endif
 
-	defaultKeybindings[C_ZOOM] = Key(SDLK_z);
-	defaultKeybindings[C_ROTATE] = Key(SDLK_r);
-	defaultKeybindings[C_GRID] = Key(SDLK_g);
-	defaultKeybindings[C_DECAA] = Key(SDLK_a, SDLMod(KMOD_SHIFT));
-	defaultKeybindings[C_INCAA] = Key(SDLK_a);
+	defaultKeybindings[C_ZOOM] = Key(SDLK_Z);
+	defaultKeybindings[C_ROTATE] = Key(SDLK_R);
+	defaultKeybindings[C_GRID] = Key(SDLK_G);
+	defaultKeybindings[C_DECAA] = Key(SDLK_A, SDLMod(SDL_KMOD_SHIFT));
+	defaultKeybindings[C_INCAA] = Key(SDLK_A);
 
 	defaultKeybindings[C_DECFPS] = Key(SDLK_LEFTBRACKET);
 	defaultKeybindings[C_INCFPS] = Key(SDLK_RIGHTBRACKET);
 
 	defaultKeybindings[C_DECRATE] = Key(SDLK_MINUS);
-	defaultKeybindings[C_INCRATE] = Key(SDLK_EQUALS, SDLMod(KMOD_SHIFT));
+	defaultKeybindings[C_INCRATE] = Key(SDLK_EQUALS, SDLMod(SDL_KMOD_SHIFT));
 	defaultKeybindings[C_RESETRATE] = Key(SDLK_EQUALS);
 
 #ifdef HIGH_SCORE_REPORTING

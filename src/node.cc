@@ -175,7 +175,7 @@ Uint32 Node::colour() const
 	{
 	    intensity = (status == NODEST_NONE ? 0x80 : 0xbf);
 	    intensity += int( (0xff - intensity) *
-		    std::max(0.0, 1 - ( fabs(angleDiff(spin*3, 0)) * 2 )) );
+		    std::max(0.0, (double)1 - ( fabs(angleDiff(spin*3, 0)) * 2 )) );
 	}
     }
     else

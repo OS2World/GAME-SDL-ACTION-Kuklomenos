@@ -16,6 +16,8 @@
  * along with this program.  If not, see http://www.gnu.org/licenses/.
  */
 
+#include <SDL3/SDL_main.h>
+#include "sdl3_window_compat.h"
 #include <config.h>
 
 #ifdef HAVE_LIBCURL
@@ -26,7 +28,11 @@
 #include <cstdio>
 #include <ctime>
 #include <stack>
-#include <SDL2/SDL.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <SDL/SDL.h>
 #include <SDL_gfxPrimitivesDirty.h>
 #include <string>
 #include <sstream>
@@ -84,7 +90,7 @@ bool setVideoMode()
     }
     settings.width = screen->w;
     settings.height = screen->h;
-    settings.bpp = screen->format->BitsPerPixel;
+    settings.bpp = SDL_BITSPERPIXEL(screen->format);
     screenGeom = ScreenGeom(settings.width, settings.height);
     setBackground(screen);
     setDirty(screen, background);
@@ -259,23 +265,22 @@ EventsReturn process_events(GameState* gameState, GameClock& gameClock)
     SDL_Event event;
     while (SDL_PollEvent(&event))
     {
-	if (event.type == SDL_QUIT)
+	if (event.type == SDL_EVENT_QUIT)
 	    return ER_QUIT;
-	else if (event.type == SDL_WINDOWEVENT &&
-		 event.window.event == SDL_WINDOWEVENT_RESIZED)
+	else if (event.type == SDL_EVENT_WINDOW_RESIZED)
 	{
 	    settings.width = event.window.data1;
 	    settings.height = event.window.data2;
 	    setVideoMode();
 	    return ER_MISC;
 	}
-	else if (event.type == SDL_KEYDOWN)
+	else if (event.type == SDL_EVENT_KEY_DOWN)
 	{
-	    Key key(event.key.keysym);
+	    Key key(event.key);
 
 	    if (settings.commandToBind != C_NONE)
 	    {
-		SDL_Scancode sc = SDL_GetScancodeFromKey(key.sym);
+		SDL_Scancode sc = SDL_GetScancodeFromKey(key.sym, NULL);
 		if (sc >= SDL_SCANCODE_LCTRL && sc <= SDL_SCANCODE_RGUI)
 		    // modifier - ignore
 		    return ER_NONE;
@@ -399,7 +404,7 @@ void drawSplash(SDL_Surface* surface)
 void initialize_system()
 {
     /* Initialize SDL */
-    if ( SDL_Init(SDL_INIT_EVERYTHING) < 0 ) {
+    if ( !SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) ) {
 	fprintf(stderr,
 		"Couldn't initialize SDL: %s\n", SDL_GetError());
 	exit(1);
@@ -415,9 +420,7 @@ void initialize_video()
     int w = (settings.width  > 0) ? settings.width  : 1024;
     int h = (settings.height > 0) ? settings.height : 768;
 
-    sdl_window = SDL_CreateWindow("Kuklomenos",
-            SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
-            w, h, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE);
+    sdl_window = CompatCreateWindow("Kuklomenos", w, h, 0, SDL_WINDOW_RESIZABLE);
     if (!sdl_window)
     {
         fprintf(stderr, "Couldn't create window: %s\n", SDL_GetError());
@@ -433,12 +436,12 @@ void initialize_video()
 
     settings.width  = screen->w;
     settings.height = screen->h;
-    settings.bpp    = screen->format->BitsPerPixel;
+    settings.bpp    = SDL_BITSPERPIXEL(screen->format);
 
     printf("Set %dx%dx%d mode\n", screen->w, screen->h,
-            screen->format->BitsPerPixel);
+            SDL_BITSPERPIXEL(screen->format));
 
-    SDL_ShowCursor(SDL_DISABLE);
+    SDL_HideCursor();
 
     if (!initFont())
     {
@@ -590,7 +593,7 @@ void run_game()
 
 	    if (wantScreenshot)
 	    {
-		if (SDL_SaveBMP(screen, "screenshot.bmp") != 0)
+		if (!SDL_SaveBMP(screen, "screenshot.bmp"))
 		    fprintf(stderr, "Screenshot failed.\n");
 		wantScreenshot = false;
 	    }

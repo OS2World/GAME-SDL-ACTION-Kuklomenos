@@ -1,7 +1,7 @@
 #ifndef INC_AI_H
 #define INC_AI_H
 
-#include <SDL/SDL_stdinc.h>
+#include <SDL3/SDL_stdinc.h>
 
 class GameState;
 class Invader;

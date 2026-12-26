@@ -5,12 +5,13 @@
 #ifndef SDL_COMPAT_OS2_H
 #define SDL_COMPAT_OS2_H
 
-#include <SDL2/SDL.h>
+#include <SDL3/SDL.h>
+#include "sdl3_surface_compat.h"
 
 /* ---- Type aliases ---- */
-typedef SDL_Keycode   SDLKey;
-typedef SDL_Keymod    SDLMod;
-typedef SDL_Keysym    SDL_keysym;   /* SDL1 used lowercase */
+typedef SDL_Keycode       SDLKey;
+typedef SDL_Keymod        SDLMod;
+typedef SDL_KeyboardEvent SDL_keysym;   /* only .key (sym) and .mod are used */
 
 /* ---- Renamed SDLK constants ---- */
 #define SDLK_KP0          SDLK_KP_0
@@ -25,16 +26,12 @@ typedef SDL_Keysym    SDL_keysym;   /* SDL1 used lowercase */
 #define SDLK_KP9          SDLK_KP_9
 #define SDLK_NUMLOCK      SDLK_NUMLOCKCLEAR
 #define SDLK_SCROLLOCK    SDLK_SCROLLLOCK
-#define SDLK_CAPSLOCK     SDLK_CAPSLOCK    /* same name */
-#define SDLK_RMETA        SDLK_RGUI
-#define SDLK_LMETA        SDLK_LGUI
 #define SDLK_LSUPER       SDLK_LGUI
 #define SDLK_RSUPER       SDLK_RGUI
 #define SDLK_COMPOSE      SDLK_APPLICATION
 #define SDLK_PRINT        SDLK_PRINTSCREEN
 #define SDLK_BREAK        SDLK_STOP
 #define SDLK_EURO         SDLK_UNKNOWN
-#define SDLK_UNDO         SDLK_UNKNOWN
 
 /* SDL1 had SDLK_EXCLAIM etc. for punctuation — SDL2 uses ASCII values */
 #ifndef SDLK_EXCLAIM
@@ -166,7 +163,7 @@ typedef SDL_Keysym    SDL_keysym;   /* SDL1 used lowercase */
 #define SDLK_WORLD_95  SDLK_UNKNOWN
 
 /* ---- Modifier key aliases ---- */
-#define KMOD_META  KMOD_GUI
+#define KMOD_META  SDL_KMOD_GUI
 
 /* ---- Removed/renamed SDL1 video surface flags ---- */
 #define SDL_SWSURFACE  0
@@ -177,12 +174,12 @@ typedef SDL_Keysym    SDL_keysym;   /* SDL1 used lowercase */
 #define SDL_HWPALETTE  0
 #define SDL_SRCALPHA   0   /* ignored in SDL2; CreateRGBSurface flags are no-ops */
 
-/* SDL1 SDL_SetAlpha -> SDL2 blend mode API */
+/* SDL1 SDL_SetAlpha: blend mode plus surface alpha */
 static inline int SDL_SetAlpha(SDL_Surface *surface, Uint32 flag, Uint8 alpha)
 {
     (void)flag;
     SDL_SetSurfaceBlendMode(surface, SDL_BLENDMODE_BLEND);
-    SDL_SetSurfaceAlphaMod(surface, alpha);
+    SDL_SetSurfaceAlphaMod(surface, SDL_ISPIXELFORMAT_ALPHA(surface->format) ? 255 : alpha);
     return 0;
 }
 

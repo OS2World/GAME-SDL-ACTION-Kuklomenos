@@ -11,6 +11,10 @@
 #include <map>
 using namespace std;
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
 #include <SDL/SDL.h>
 
 enum command
@@ -91,7 +95,7 @@ struct Key
 
     Key(SDL_keysym keysym);
     Key(string keyString);
-    Key(SDLKey sym=SDLK_UNKNOWN, SDLMod mod=KMOD_NONE) : sym(sym), mod(mod) {}
+    Key(SDLKey sym=SDLK_UNKNOWN, SDLMod mod=SDL_KMOD_NONE) : sym(sym), mod(mod) {}
 
     private:
 	SDLMod simpleMod(const SDLMod& in) const;

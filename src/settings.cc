@@ -23,6 +23,10 @@
 #include "keybindings.h"
 #include "SDL_gfxPrimitivesDirty.h"
 #include <getopt.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
 #include <SDL/SDL.h>
 #include <vector>
 
@@ -238,21 +242,18 @@ int Rect::cmp(const Rect& r1, const Rect& r2)
 std::vector<Rect> getSDLModes()
 {
     std::vector<Rect> modes;
-    int numModes = SDL_GetNumDisplayModes(0);
-    if (numModes < 1)
+    int numModes = 0;
+    SDL_DisplayMode **list = SDL_GetFullscreenDisplayModes(SDL_GetPrimaryDisplay(), &numModes);
+    for (int i = 0; list && i < numModes; i++)
+        modes.push_back(Rect(list[i]->w, list[i]->h));
+    SDL_free(list);
+    if (modes.empty())
     {
         // fallback: return standard modes
         modes.push_back(Rect(640, 480));
         modes.push_back(Rect(800, 600));
         modes.push_back(Rect(1024, 768));
         modes.push_back(Rect(1280, 1024));
-        return modes;
-    }
-    for (int i = 0; i < numModes; i++)
-    {
-        SDL_DisplayMode mode;
-        if (SDL_GetDisplayMode(0, i, &mode) == 0)
-            modes.push_back(Rect(mode.w, mode.h));
     }
     return modes;
 }

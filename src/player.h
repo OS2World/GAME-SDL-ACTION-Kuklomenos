@@ -1,6 +1,10 @@
 #ifndef INC_PLAYER_H
 #define INC_PLAYER_H
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
 #include <SDL/SDL.h>
 
 #include "coords.h"

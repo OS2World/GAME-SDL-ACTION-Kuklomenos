@@ -1,3 +1,4 @@
+SHELL = sh
 CC  = gcc
 CXX = g++
 
@@ -18,22 +19,20 @@ WARNFLAGS = -Wall \
             -Wno-sign-compare \
             -Wno-narrowing
 
-# -Icompat: <SDL/SDL.h> resolves to compat/SDL/SDL.h (SDL1->SDL2 shim)
-# -Isrc:    <config.h> and cross-file includes resolve inside src\
+SDL3DIR ?= ../../LIBs/LIB-SDL3
+
+# -Icompat: <SDL/SDL.h> resolves to compat/SDL/SDL.h (SDL 1.2 names on SDL3)
 # override: prevent env-var CFLAGS/CXXFLAGS from silently replacing these
-override CFLAGS   = -Zomf -Zmt -O2 -MMD -MP $(WARNFLAGS) \
-                    -Icompat \
-                    -Isrc \
-                    -I/@unixroot/usr/include \
-                    -I/@unixroot/usr/include/SDL2 \
+override CFLAGS   = -O2 -mstackrealign -MMD -MP $(WARNFLAGS) \
+                    -Icompat -Isrc \
+                    -I$(SDL3DIR)/sdl3/include -I$(SDL3DIR)/addons/mixer/include \
                     $(DEFINES)
 
-override CXXFLAGS = $(CFLAGS) -Wno-literal-suffix -std=c++11
+override CXXFLAGS = $(CFLAGS) -Wno-literal-suffix -std=gnu++11
 
-LDFLAGS  = -Zomf -Zmt -Zstack 512
+LDFLAGS  = -Zomf -Zhigh-mem -Zmap
 
-LIBS     = /@unixroot/usr/lib/SDL2_dll.a \
-           /@unixroot/usr/lib/SDL2_mixer_dll.a
+LIBS     = $(SDL3DIR)/addons/out/sdl3mix.a $(SDL3DIR)/package/out/sdl3.a
 
 TARGET   = kuklomenos.exe
 
@@ -42,14 +41,20 @@ SRCS = \
     src/coords.cc src/data.cc src/geom.cc src/gfx.cc src/invaders.cc \
     src/keybindings.cc src/main.cc src/menu.cc src/node.cc src/overlay.cc \
     src/player.cc src/random.cc src/settings.cc src/shot.cc src/sound.cc \
-    src/state.cc src/SDL_gfxPrimitivesDirty.cc
+    src/state.cc src/SDL_gfxPrimitivesDirty.cc src/sdl3_mixer_compat.c
 
-OBJS = $(SRCS:.cc=.obj)
+OBJS = $(patsubst %.cc,%.obj,$(patsubst %.c,%.obj,$(SRCS)))
 
-all: $(TARGET)
+all: $(TARGET) dlls
+
+dlls:
+	cp $(SDL3DIR)/sdl3.dll $(SDL3DIR)/addons/sdl3mix.dll .
 
 $(TARGET): $(OBJS) src/kuklomenos.def
 	$(CXX) $(LDFLAGS) -o $@ $(OBJS) $(LIBS) src/kuklomenos.def
+
+%.obj: %.c
+	$(CC) -O2 -mstackrealign -Isrc -I$(SDL3DIR)/sdl3/include -I$(SDL3DIR)/addons/mixer/include -c -o $@ $<
 
 %.obj: %.cc
 	$(CXX) $(CXXFLAGS) -c -o $@ $<

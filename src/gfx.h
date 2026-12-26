@@ -1,6 +1,10 @@
 #ifndef INC_GFX_H
 #define INC_GFX_H
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
 #include <SDL/SDL.h>
 
 #include "coords.h"
