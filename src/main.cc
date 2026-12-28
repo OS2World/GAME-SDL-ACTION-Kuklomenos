@@ -274,6 +274,25 @@ EventsReturn process_events(GameState* gameState, GameClock& gameClock)
 	    setVideoMode();
 	    return ER_MISC;
 	}
+	else if (event.type == SDL_EVENT_KEY_DOWN &&
+		(event.key.key == SDLK_RETURN || event.key.key == SDLK_KP_ENTER) &&
+		(event.key.mod & SDL_KMOD_ALT))
+	{
+	    // Alt+Enter toggles full screen
+	    if (!event.key.repeat)
+	    {
+		bool full = !(SDL_GetWindowFlags(sdl_window) & SDL_WINDOW_FULLSCREEN);
+		SDL_SetWindowFullscreen(sdl_window, full);
+		SDL_SyncWindow(sdl_window);
+		if (full)
+		    settings.videoFlags |= SDL_FULLSCREEN;
+		else
+		    settings.videoFlags &= ~SDL_FULLSCREEN;
+		SDL_GetWindowSize(sdl_window, &settings.width, &settings.height);
+		setVideoMode();
+		return ER_MISC;
+	    }
+	}
 	else if (event.type == SDL_EVENT_KEY_DOWN)
 	{
 	    Key key(event.key);

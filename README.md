@@ -1,5 +1,9 @@
 # Kuklomenos
 
+## 0.4.5r4 (SDL3)
+
+* **Alt+Enter** switches between full screen and window.
+
 ## 0.4.5r3 (SDL3)
 
 * This version uses SDL 3 instead of SDL 2. The DLLs it needs are in the release zip; the
